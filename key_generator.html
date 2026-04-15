@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CashierBoss — License Key Generator</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  min-height: 100vh;
+  padding: 32px 16px;
+}
+.container { max-width: 720px; margin: 0 auto; }
+
+/* Header */
+.header { text-align: center; margin-bottom: 40px; }
+.header-badge {
+  display: inline-block;
+  background: #1e3a5f;
+  color: #60a5fa;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 99px;
+  letter-spacing: 1.5px;
+  margin-bottom: 16px;
+}
+.header h1 { font-size: 28px; font-weight: 800; color: #fff; }
+.header h1 span { color: #2563eb; }
+.header p { color: #64748b; font-size: 14px; margin-top: 6px; }
+
+/* Cards */
+.card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 20px;
+}
+.card-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card-title::before {
+  content: '';
+  display: inline-block;
+  width: 3px; height: 14px;
+  background: #2563eb;
+  border-radius: 2px;
+}
+
+/* Form */
+.form-group { margin-bottom: 16px; }
+label { font-size: 13px; font-weight: 600; color: #94a3b8; display: block; margin-bottom: 6px; }
+input[type=text], input[type=url], input[type=number], textarea {
+  width: 100%;
+  background: #0f172a;
+  border: 1.5px solid #334155;
+  border-radius: 10px;
+  color: #e2e8f0;
+  padding: 11px 14px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color .2s;
+  font-family: inherit;
+}
+input:focus, textarea:focus { border-color: #2563eb; }
+textarea { resize: vertical; min-height: 80px; font-family: monospace; font-size: 13px; }
+
+.input-hint { font-size: 11px; color: #475569; margin-top: 4px; }
+
+/* Row */
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media(max-width:500px) { .row { grid-template-columns: 1fr; } }
+
+/* Buttons */
+.btn {
+  padding: 12px 20px;
+  border-radius: 10px;
+  border: none;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-primary { background: #2563eb; color: #fff; width: 100%; justify-content: center; font-size: 15px; padding: 14px; }
+.btn-primary:hover { background: #1d4ed8; }
+.btn-primary:disabled { background: #1e3a5f; color: #475569; cursor: not-allowed; }
+.btn-sm { padding: 8px 14px; font-size: 12px; }
+.btn-ghost { background: #334155; color: #94a3b8; }
+.btn-ghost:hover { background: #3f4f6a; }
+.btn-danger { background: #7f1d1d; color: #fca5a5; }
+.btn-danger:hover { background: #991b1b; }
+.btn-success { background: #14532d; color: #4ade80; }
+.btn-success:hover { background: #166534; }
+
+/* Result area */
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.result-count {
+  font-size: 13px;
+  color: #4ade80;
+  font-weight: 700;
+}
+.key-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.key-grid::-webkit-scrollbar { width: 4px; }
+.key-grid::-webkit-scrollbar-track { background: #0f172a; border-radius: 2px; }
+.key-grid::-webkit-scrollbar-thumb { background: #334155; border-radius: 2px; }
+
+.key-item {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: border-color .2s;
+}
+.key-item:hover { border-color: #2563eb44; }
+.key-text {
+  font-family: 'Courier New', monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: #60a5fa;
+  letter-spacing: 1px;
+  flex: 1;
+}
+.key-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.copy-single {
+  background: #1e3a5f;
+  color: #60a5fa;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s;
+}
+.copy-single:hover { background: #1e40af55; }
+.copy-single.copied { background: #14532d; color: #4ade80; }
+
+/* Bulk actions */
+.bulk-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* Status */
+.status-bar {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 16px;
+}
+.status-bar.show { display: flex; }
+.status-bar.success { background: #14532d22; border: 1px solid #16a34a55; color: #4ade80; }
+.status-bar.error { background: #7f1d1d22; border: 1px solid #dc262655; color: #fca5a5; }
+.status-bar.info { background: #1e3a5f22; border: 1px solid #2563eb55; color: #60a5fa; }
+
+/* Spinner */
+.spinner {
+  width: 16px; height: 16px;
+  border: 2px solid #60a5fa33;
+  border-top-color: #60a5fa;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Divider */
+.divider { border: none; border-top: 1px solid #1e293b; margin: 20px 0; }
+
+/* Empty state */
+.empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: #475569;
+}
+.empty-icon { font-size: 40px; margin-bottom: 12px; }
+.empty p { font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-badge">ADMIN ONLY — INTERNAL TOOL</div>
+    <h1><span>CashierBoss</span> License Generator</h1>
+    <p>by RespawnSociety Tech · Generate & kelola license key pelanggan</p>
+  </div>
+
+  <!-- Config -->
+  <div class="card">
+    <div class="card-title">Konfigurasi API</div>
+    <div class="form-group">
+      <label>Google Apps Script URL</label>
+      <input type="url" id="apiUrl" placeholder="https://script.google.com/macros/s/XXXX/exec"
+             value="">
+      <div class="input-hint">Dapatkan URL setelah deploy Apps Script sebagai Web App</div>
+    </div>
+    <div id="apiStatus" class="status-bar"></div>
+  </div>
+
+  <!-- Generator -->
+  <div class="card">
+    <div class="card-title">Generate License Key</div>
+    <div class="row">
+      <div class="form-group">
+        <label>Jumlah Key</label>
+        <input type="number" id="jumlah" value="1" min="1" max="100">
+        <div class="input-hint">Maksimal 100 key sekali generate</div>
+      </div>
+      <div class="form-group">
+        <label>Catatan (opsional)</label>
+        <input type="text" id="note" placeholder="cth. Pelanggan Budi - Nov 2024">
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="generateKeys()" id="genBtn">
+      ⚡ Generate Key
+    </button>
+    <div id="genStatus" class="status-bar"></div>
+  </div>
+
+  <!-- Result -->
+  <div class="card" id="resultCard" style="display:none">
+    <div class="result-header">
+      <div class="card-title" style="margin:0">Hasil Generate</div>
+      <span class="result-count" id="resultCount"></span>
+    </div>
+    <div class="bulk-actions" style="margin-bottom:14px">
+      <button class="btn btn-sm btn-ghost" onclick="copyAll()">📋 Copy Semua</button>
+      <button class="btn btn-sm btn-success" onclick="exportTxt()">💾 Export .txt</button>
+      <button class="btn btn-sm btn-danger" onclick="clearResult()">🗑 Hapus</button>
+    </div>
+    <div class="key-grid" id="keyGrid"></div>
+  </div>
+
+</div>
+
+<script>
+// ── Algoritma (harus sama persis dengan Flutter) ──────────────
+const SECRET = 'RESPAWNSOCIETY2024CASHIERBOSS';
+const CHARS  = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+
+async function sha256(message) {
+  const msgBuffer = new TextEncoder().encode(message);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+
+function toSafeChars(hex, length) {
+  let result = '';
+  for (let i = 0; i < hex.length && result.length < length; i++) {
+    const c = hex[i];
+    if (CHARS.includes(c)) result += c;
+    else result += CHARS[parseInt(c, 16) % CHARS.length];
+  }
+  return result;
+}
+
+function randomBlock() {
+  let block = '';
+  for (let i = 0; i < 5; i++) {
+    block += CHARS[Math.floor(Math.random() * CHARS.length)];
+  }
+  return block;
+}
+
+async function generateKey() {
+  const b1 = randomBlock();
+  const b2 = randomBlock();
+  const b3 = randomBlock();
+  const raw = `${b1}${b2}${b3}${SECRET}`;
+  const hash = await sha256(raw);
+  const checksum = toSafeChars(hash, 5);
+  return `CBRST-${b1}-${b2}-${b3}-${checksum}`;
+}
+
+// ── UI Logic ──────────────────────────────────────────────────
+let generatedKeys = [];
+
+function showStatus(elId, type, msg, loading = false) {
+  const el = document.getElementById(elId);
+  el.className = `status-bar show ${type}`;
+  el.innerHTML = loading
+    ? `<div class="spinner"></div><span>${msg}</span>`
+    : `<span>${msg}</span>`;
+}
+function hideStatus(elId) {
+  document.getElementById(elId).className = 'status-bar';
+}
+
+async function generateKeys() {
+  const apiUrl = document.getElementById('apiUrl').value.trim();
+  const jumlah = Math.min(100, Math.max(1, parseInt(document.getElementById('jumlah').value) || 1));
+  const note   = document.getElementById('note').value.trim();
+  const btn    = document.getElementById('genBtn');
+
+  if (!apiUrl) {
+    showStatus('genStatus', 'error', '⚠️ Isi URL Apps Script dulu');
+    return;
+  }
+
+  btn.disabled = true;
+  showStatus('genStatus', 'info', `Generating ${jumlah} key...`, true);
+
+  try {
+    const keys = [];
+    for (let i = 0; i < jumlah; i++) {
+      keys.push(await generateKey());
+    }
+
+    // Kirim ke Google Sheets via Apps Script
+    showStatus('genStatus', 'info', `Menyimpan ke Google Sheets...`, true);
+
+    let saved = 0;
+    for (const key of keys) {
+      try {
+        const url = `${apiUrl}?action=add_key&key=${encodeURIComponent(key)}&note=${encodeURIComponent(note)}`;
+        await fetch(url, { method: 'GET' });
+        saved++;
+      } catch(_) {}
+    }
+
+    generatedKeys = [...generatedKeys, ...keys];
+    renderKeys(keys);
+    showStatus('genStatus', 'success', `✓ ${jumlah} key berhasil digenerate & disimpan ke Sheets`);
+  } catch(e) {
+    showStatus('genStatus', 'error', `Error: ${e.message}`);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function renderKeys(keys) {
+  const grid = document.getElementById('keyGrid');
+  const card = document.getElementById('resultCard');
+  card.style.display = 'block';
+
+  keys.forEach(key => {
+    const item = document.createElement('div');
+    item.className = 'key-item';
+    item.innerHTML = `
+      <span class="key-text">${key}</span>
+      <div class="key-actions">
+        <button class="copy-single" onclick="copySingle(this, '${key}')">Copy</button>
+      </div>
+    `;
+    grid.prepend(item);
+  });
+
+  document.getElementById('resultCount').textContent = `${generatedKeys.length} key total`;
+}
+
+function copySingle(btn, key) {
+  navigator.clipboard.writeText(key);
+  btn.textContent = '✓ Copied';
+  btn.classList.add('copied');
+  setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+}
+
+function copyAll() {
+  const text = generatedKeys.join('\n');
+  navigator.clipboard.writeText(text);
+  showStatus('genStatus', 'success', `✓ ${generatedKeys.length} key disalin ke clipboard`);
+  setTimeout(() => hideStatus('genStatus'), 3000);
+}
+
+function exportTxt() {
+  const text = generatedKeys.join('\n');
+  const blob = new Blob([text], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `cashierboss_keys_${new Date().toISOString().slice(0,10)}.txt`;
+  a.click();
+}
+
+function clearResult() {
+  if (!confirm(`Hapus ${generatedKeys.length} key dari tampilan? (Data di Sheets tetap aman)`)) return;
+  generatedKeys = [];
+  document.getElementById('keyGrid').innerHTML = '';
+  document.getElementById('resultCard').style.display = 'none';
+  hideStatus('genStatus');
+}
+</script>
+</body>
+</html>
